@@ -1,177 +1,170 @@
 
 #include "SIGN.h"
-#include <stdexcept>
 
-// Конструктор без параметров
-SIGN::SIGN() {
-    surname = "Unknown";
-    name = "Unknown";
-    zodiacSign = "Unknown";
+// Конструктор по умолчанию
+SIGN::SIGN()
+{
+    surname = "";
+    name = "";
+    zodiac = "";
+    birthDate[0] = 0;
+    birthDate[1] = 0;
+    birthDate[2] = 0;
 
-    birthDate[0] = 1;
-    birthDate[1] = 1;
-    birthDate[2] = 2000;
-
-    std::cout << "Default constructor called." << std::endl;
+    cout << "Default constructor called." << endl;
 }
 
-// Конструктор с параметрами
-SIGN::SIGN(const std::string& surname,
-    const std::string& name,
-    const std::string& zodiacSign,
-    int day, int month, int year) {
-
+// Параметризованный конструктор
+SIGN::SIGN(string surname, string name, string zodiac, int day, int month, int year)
+{
     this->surname = surname;
     this->name = name;
-    this->zodiacSign = zodiacSign;
+    this->zodiac = zodiac;
+    birthDate[0] = day;
+    birthDate[1] = month;
+    birthDate[2] = year;
 
-    setBirthDate(day, month, year);
-
-    std::cout << "Parameterized constructor called." << std::endl;
+    cout << "Parameterized constructor called." << endl;
 }
 
 // Конструктор копирования
-SIGN::SIGN(const SIGN& other) {
+SIGN::SIGN(const SIGN& other)
+{
     surname = other.surname;
     name = other.name;
-    zodiacSign = other.zodiacSign;
+    zodiac = other.zodiac;
 
-    for (int i = 0; i < 3; i++) {
+    for (int i = 0; i < 3; i++)
         birthDate[i] = other.birthDate[i];
-    }
 
-    std::cout << "Copy constructor called." << std::endl;
+    cout << "Copy constructor called." << endl;
 }
 
 // Деструктор
-SIGN::~SIGN() {
-    std::cout << "Destructor called for "
-        << surname << std::endl;
+SIGN::~SIGN()
+{
+    cout << "Destructor called for " << surname << " " << name << "." << endl;
 }
 
-// Оператор присваивания
-SIGN& SIGN::operator=(const SIGN& other) {
-    if (this != &other) {
-        surname = other.surname;
-        name = other.name;
-        zodiacSign = other.zodiacSign;
-
-        for (int i = 0; i < 3; i++) {
-            birthDate[i] = other.birthDate[i];
-        }
-    }
-
-    return *this;
-}
-
-// Методы получения данных
-std::string SIGN::getSurname() const {
+// Методы доступа
+string SIGN::getSurname() const
+{
     return surname;
 }
 
-std::string SIGN::getName() const {
+string SIGN::getName() const
+{
     return name;
 }
 
-std::string SIGN::getZodiacSign() const {
-    return zodiacSign;
+string SIGN::getZodiac() const
+{
+    return zodiac;
 }
 
-int SIGN::getDay() const {
+int SIGN::getDay() const
+{
     return birthDate[0];
 }
 
-int SIGN::getMonth() const {
+int SIGN::getMonth() const
+{
     return birthDate[1];
 }
 
-int SIGN::getYear() const {
+int SIGN::getYear() const
+{
     return birthDate[2];
 }
 
 // Методы изменения данных
-void SIGN::setSurname(const std::string& value) {
-    if (value.empty()) {
-        throw std::invalid_argument("Surname cannot be empty.");
-    }
-
-    surname = value;
+void SIGN::setSurname(string surname)
+{
+    this->surname = surname;
 }
 
-void SIGN::setName(const std::string& value) {
-    if (value.empty()) {
-        throw std::invalid_argument("Name cannot be empty.");
-    }
-
-    name = value;
+void SIGN::setName(string name)
+{
+    this->name = name;
 }
 
-void SIGN::setZodiacSign(const std::string& value) {
-    if (value.empty()) {
-        throw std::invalid_argument("Zodiac sign cannot be empty.");
-    }
-
-    zodiacSign = value;
+void SIGN::setZodiac(string zodiac)
+{
+    this->zodiac = zodiac;
 }
 
-// Проверка и установка даты рождения
-void SIGN::setBirthDate(int day, int month, int year) {
-    if (year < 1 || month < 1 || month > 12 ||
-        day < 1 || day > 31) {
-        throw std::invalid_argument("Invalid birth date.");
-    }
-
+void SIGN::setBirthDate(int day, int month, int year)
+{
     birthDate[0] = day;
     birthDate[1] = month;
     birthDate[2] = year;
 }
 
-// Оператор ввода
-std::istream& operator>>(std::istream& in, SIGN& person) {
-    std::cout << "Enter surname: ";
-    std::getline(in >> std::ws, person.surname);
+// Оператор присваивания
+SIGN& SIGN::operator=(const SIGN& other)
+{
+    if (this != &other)
+    {
+        surname = other.surname;
+        name = other.name;
+        zodiac = other.zodiac;
 
-    std::cout << "Enter first name: ";
-    std::getline(in >> std::ws, person.name);
-
-    std::cout << "Enter zodiac sign: ";
-    std::getline(in >> std::ws, person.zodiacSign);
-
-    std::cout << "Enter birth date (day month year): ";
-
-    int day, month, year;
-    in >> day >> month >> year;
-
-    if (in) {
-        person.setBirthDate(day, month, year);
+        for (int i = 0; i < 3; i++)
+            birthDate[i] = other.birthDate[i];
     }
 
-    return in;
+    return *this;
 }
 
-// Оператор вывода
-std::ostream& operator<<(std::ostream& out, const SIGN& person) {
-    out << "Surname: " << person.surname << std::endl;
-    out << "Name: " << person.name << std::endl;
-    out << "Zodiac sign: " << person.zodiacSign << std::endl;
+// Сравнение дат рождения
+bool SIGN::operator<(const SIGN& other) const
+{
+    if (birthDate[2] != other.birthDate[2])
+        return birthDate[2] < other.birthDate[2];
 
-    out << "Birth date: "
+    if (birthDate[1] != other.birthDate[1])
+        return birthDate[1] < other.birthDate[1];
+
+    return birthDate[0] < other.birthDate[0];
+}
+
+// Вывод объекта
+ostream& operator<<(ostream& out, const SIGN& person)
+{
+    out << person.surname << " "
+        << person.name << " | "
+        << person.zodiac << " | "
         << person.birthDate[0] << "."
         << person.birthDate[1] << "."
-        << person.birthDate[2] << std::endl;
+        << person.birthDate[2];
 
     return out;
 }
 
-// Сравнение дат рождения
-bool SIGN::operator<(const SIGN& other) const {
-    if (birthDate[2] != other.birthDate[2]) {
-        return birthDate[2] < other.birthDate[2];
-    }
+// Ввод объекта
+istream& operator>>(istream& in, SIGN& person)
+{
+    cout << "Enter surname: ";
+    in >> person.surname;
 
-    if (birthDate[1] != other.birthDate[1]) {
-        return birthDate[1] < other.birthDate[1];
-    }
+    cout << "Enter name: ";
+    in >> person.name;
 
-    return birthDate[0] < other.birthDate[0];
+    cout << "Enter zodiac sign: ";
+    in >> person.zodiac;
+
+    int day, month, year;
+
+    cout << "Enter birth day: ";
+    in >> day;
+
+    cout << "Enter birth month: ";
+    in >> month;
+
+    cout << "Enter birth year: ";
+    in >> year;
+
+    person.setBirthDate(day, month, year);
+
+    return in;
 }
