@@ -1,44 +1,61 @@
 
-#pragma once
+#ifndef SIGN_H
+#define SIGN_H
+
 #include <iostream>
 #include <string>
 
-using namespace std;
-
-class SIGN
-{
+class SIGN {
 private:
-    string surname;
-    string name;
-    string zodiac;
+    // Закрытые поля класса
+    std::string surname;
+    std::string name;
+    std::string zodiacSign;
+
+    // Массив из трех чисел: день, месяц, год
     int birthDate[3];
 
 public:
-    // Конструкторы
+    // Конструктор без параметров
     SIGN();
-    SIGN(string surname, string name, string zodiac, int day, int month, int year);
+
+    // Конструктор с параметрами
+    SIGN(const std::string& surname,
+        const std::string& name,
+        const std::string& zodiacSign,
+        int day, int month, int year);
+
+    // Конструктор копирования
     SIGN(const SIGN& other);
 
     // Деструктор
     ~SIGN();
 
-    // Методы доступа
-    string getSurname() const;
-    string getName() const;
-    string getZodiac() const;
+    // Оператор присваивания
+    SIGN& operator=(const SIGN& other);
+
+    // Методы получения значений
+    std::string getSurname() const;
+    std::string getName() const;
+    std::string getZodiacSign() const;
+
     int getDay() const;
     int getMonth() const;
     int getYear() const;
 
-    void setSurname(string surname);
-    void setName(string name);
-    void setZodiac(string zodiac);
+    // Методы установки значений
+    void setSurname(const std::string& value);
+    void setName(const std::string& value);
+    void setZodiacSign(const std::string& value);
+
     void setBirthDate(int day, int month, int year);
 
-    // Перегрузка операторов
-    SIGN& operator=(const SIGN& other);
-    bool operator<(const SIGN& other) const;
+    // Перегрузка операторов ввода и вывода
+    friend std::istream& operator>>(std::istream& in, SIGN& person);
+    friend std::ostream& operator<<(std::ostream& out, const SIGN& person);
 
-    friend ostream& operator<<(ostream& out, const SIGN& person);
-    friend istream& operator>>(istream& in, SIGN& person);
+    // Сравнение дат рождения
+    bool operator<(const SIGN& other) const;
 };
+
+#endif
